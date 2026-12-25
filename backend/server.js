@@ -110,6 +110,7 @@ const initDB = async () => {
         await seedComplaintsIfEmpty();
         isInitialized = true;
       } catch (err) {
+        initPromise = null;
         console.error("Database initialization notice:", err.message);
       }
     })();
@@ -629,8 +630,8 @@ app.patch("/api/complaints/:id", async (req, res) => {
         summary,
         confidence,
         status,
-        latitude !== undefined && !isNaN(Number(latitude)) ? Number(latitude) : null,
-        longitude !== undefined && !isNaN(Number(longitude)) ? Number(longitude) : null,
+        latitude !== undefined && latitude !== null && latitude !== "" && Number.isFinite(Number(latitude)) ? Number(latitude) : null,
+        longitude !== undefined && longitude !== null && longitude !== "" && Number.isFinite(Number(longitude)) ? Number(longitude) : null,
         id,
       ]
     );
